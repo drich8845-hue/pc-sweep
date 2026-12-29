@@ -1,0 +1,78 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PC Sweep" Width="1120" Height="740" MinWidth="900" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Page}" FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <DockPanel Background="{StaticResource Nav}">
+      <TextBlock DockPanel.Dock="Top" Text="PC Sweep" FontSize="20" FontWeight="SemiBold" Foreground="White" Margin="24,24,0,22"/>
+      <StackPanel DockPanel.Dock="Bottom" Margin="24,0,20,22">
+        <TextBlock x:Name="AdminText" FontSize="13" Foreground="{StaticResource NavText}" TextWrapping="Wrap"/>
+        <Button x:Name="AdminButton" Content="Restart as administrator" FontSize="13" Padding="10,7" Margin="0,10,0,0" Background="Transparent" Foreground="White" BorderBrush="#5B8390">
+          <Button.Template><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent" BorderBrush="#5B8390" BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center"/></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1F4A59"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Button.Template></Button>
+        <Button x:Name="SupportButton" Content="Support this project" FontSize="13" Padding="10,7" Margin="0,8,0,0" Foreground="White" Template="{Binding Template, ElementName=AdminButton}"/>
+      </StackPanel>
+      <StackPanel Margin="12,0">
+        <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="&#xE80F;" Content="Overview" IsChecked="True"/>
+        <RadioButton x:Name="NavJunk" Style="{StaticResource NavItem}" Tag="&#xE74D;" Content="Temp and junk"/>
+        <RadioButton x:Name="NavUnused" Style="{StaticResource NavItem}" Tag="&#xE823;" Content="Unused files"/>
+        <RadioButton x:Name="NavMalware" Style="{StaticResource NavItem}" Tag="&#xEA18;" Content="Malware"/>
+        <RadioButton x:Name="NavLog" Style="{StaticResource NavItem}" Tag="&#xE81C;" Content="Activity log"/>
+      </StackPanel>
+    </DockPanel>
+
+    <Grid Grid.Column="1" Margin="34,26,34,26">
+      <ScrollViewer x:Name="HomePage" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel>
+          <TextBlock x:Name="HomeTitle" Style="{StaticResource H1}"/>
+          <TextBlock x:Name="HomeText" Style="{StaticResource Body}" Margin="0,6,0,0" MaxWidth="640" HorizontalAlignment="Left"/>
+          <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+            <Button x:Name="ScanButton" Style="{StaticResource Primary}" Content="Scan this PC" Padding="24,10"/>
+            <Button x:Name="ScanCancel" Content="Cancel scan" Margin="10,0,0,0" Visibility="Collapsed"/>
+          </StackPanel>
+          <StackPanel x:Name="ScanProgress" Visibility="Collapsed" Margin="0,18,0,0">
+            <ProgressBar IsIndeterminate="True"/>
+            <TextBlock x:Name="ScanPath" FontSize="13" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis" Margin="0,8,0,0"/></StackPanel>
+          <TextBlock Text="Drives to scan" Style="{StaticResource H2}" Margin="0,30,0,4"/>
+          <StackPanel x:Name="Drives"/>
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Rectangle Width="11" Height="11" Fill="{StaticResource Used}"/><TextBlock Text="In use" FontSize="13" Foreground="{StaticResource Soft}" Margin="7,0,18,0"/>
+            <Rectangle Width="11" Height="11" Fill="{StaticResource Reclaim}"/><TextBlock Text="Found by the scan" FontSize="13" Foreground="{StaticResource Soft}" Margin="7,0,18,0"/>
+            <Rectangle Width="11" Height="11" Fill="{StaticResource Line}"/><TextBlock Text="Free" FontSize="13" Foreground="{StaticResource Soft}" Margin="7,0"/></StackPanel>
+          <TextBlock Text="Results" Style="{StaticResource H2}" Margin="0,30,0,10"/>
+          <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6"><StackPanel x:Name="Results"/></Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <Grid x:Name="JunkPage" Visibility="Collapsed"/>
+      <Grid x:Name="UnusedPage" Visibility="Collapsed"/>
+
+      <DockPanel x:Name="MalwarePage" Visibility="Collapsed">
+        <TextBlock DockPanel.Dock="Top" Text="Malware (beta)" Style="{StaticResource H1}"/>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Body}" Margin="0,6,0,0" MaxWidth="680" HorizontalAlignment="Left"
+          Text="Scans use Microsoft Defender, the antivirus built into Windows. Files found here stay where they are until you choose what to remove. Defender's own real-time protection may still block a threat by itself."/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,18,0,0">
+          <Button x:Name="MalQuick" Style="{StaticResource Primary}" Content="Quick scan"/>
+          <Button x:Name="MalFull" Content="Scan entire PC" Margin="10,0,0,0"/>
+          <Button x:Name="MalFolder" Content="Scan a folder&#x2026;" Margin="10,0,0,0"/>
+          <Button x:Name="MalCancel" Content="Cancel scan" Margin="10,0,0,0" Visibility="Collapsed"/></StackPanel>
+        <TextBlock DockPanel.Dock="Top" FontSize="13" Foreground="{StaticResource Soft}" Margin="0,10,0,0" TextWrapping="Wrap"
+          Text="Quick scan checks Downloads, Desktop, temp folders and startup folders. Scanning the entire PC can take hours."/>
+        <StackPanel x:Name="MalProgress" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,18,0,0"><ProgressBar IsIndeterminate="True"/>
+          <TextBlock x:Name="MalPath" FontSize="13" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis" Margin="0,8,0,0"/></StackPanel>
+        <TextBlock x:Name="MalResult" DockPanel.Dock="Top" Style="{StaticResource H2}" Margin="0,24,0,0" TextWrapping="Wrap"/>
+        <TextBlock x:Name="MalDetail" DockPanel.Dock="Top" Style="{StaticResource Body}" Margin="0,4,0,0"/>
+        <DockPanel x:Name="MalFooter" DockPanel.Dock="Bottom" Margin="0,16,0,0" LastChildFill="False">
+          <Button x:Name="MalSecurity" Content="Open Windows Security"/>
+          <Button x:Name="MalRemove" DockPanel.Dock="Right" Style="{StaticResource DangerButton}" Content="Remove selected"/></DockPanel>
+        <ListBox x:Name="MalList" Style="{StaticResource Rows}" ItemTemplate="{StaticResource ThreatRow}" Margin="0,14,0,0" Visibility="Collapsed" VerticalAlignment="Top"/>
+      </DockPanel>
+
+      <DockPanel x:Name="LogPage" Visibility="Collapsed">
+        <TextBlock DockPanel.Dock="Top" Text="Activity log" Style="{StaticResource H1}"/>
+        <TextBlock x:Name="LogNote" DockPanel.Dock="Top" Style="{StaticResource Body}" Margin="0,6,0,16"/>
+        <TextBox x:Name="LogText" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontSize="13" Padding="12" VerticalContentAlignment="Top" BorderBrush="{StaticResource Line}" Background="White"/>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>

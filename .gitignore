@@ -1,0 +1,3 @@
+# Build output. Publish the .exe as a GitHub release instead.
+*.exe
+*.pdb
